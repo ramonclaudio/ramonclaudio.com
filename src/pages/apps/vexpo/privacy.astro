@@ -16,7 +16,7 @@ import { SITE } from "@/config";
     <section class="app-prose mb-28 max-w-app prose-img:border-0">
       <h1 class="text-2xl tracking-wider sm:text-3xl">Privacy Policy</h1>
       <p class="text-sm text-muted-foreground">Ramon Claudio, LLC · Vexpo</p>
-      <p class="text-sm text-muted-foreground">Last Updated: April 26, 2026</p>
+      <p class="text-sm text-muted-foreground">Last Updated: December 28, 2026</p>
 
       <p>
         Ramon Claudio, LLC ("we," "our," or "us") operates the Vexpo mobile
@@ -24,90 +24,131 @@ import { SITE } from "@/config";
         protect your information.
       </p>
 
+      <h3>The Short Version</h3>
+      <p>
+        You can use the whole app as a guest without giving us your name or
+        email. We don't sell your data, we don't show ads and we don't track you
+        across other apps or websites.
+      </p>
+
       <h3>Information We Collect</h3>
       <ul>
         <li>
-          <strong>Account information:</strong> name, username, email address, and
-          avatar you provide during sign-up or profile editing
+          <strong>Account information:</strong> your email address and name, plus
+          a username, bio and profile photo if you add them
         </li>
         <li>
-          <strong>Authentication data:</strong> hashed password (Argon2), Apple Sign
-          In identifier, active session tokens, and one-time verification codes
+          <strong>Sign-in data:</strong> a scrambled (hashed) version of your password,
+          one-time codes, passkey public keys, two-factor settings and, if you use
+          Sign in with Apple, the identifier and tokens Apple gives us
         </li>
         <li>
-          <strong>App data:</strong> items you create, search history, and preferences
-          you set in the app
+          <strong>Sessions:</strong> the IP address and device details of each sign-in,
+          so you can see where you're signed in and we can block abuse
+        </li>
+        <li><strong>App data:</strong> the components you save as favorites</li>
+        <li>
+          <strong>Diagnostics:</strong> crash reports, performance data, the screens
+          you open, your device model and iOS version, and the country your connection
+          comes from, all tied to a random ID for that install and not to your name
+          or email
         </li>
         <li>
-          <strong>Push notification token:</strong> APNs device token registered on
-          sign-in for delivering notifications
-        </li>
-        <li>
-          <strong>Device information:</strong> device type and iOS version, used for
-          diagnostics and OTA update targeting
+          <strong>Feedback:</strong> the rating and message you send from the Help
+          screen. We save them without your name, email or account.
         </li>
       </ul>
+      <p>
+        Your theme, motion and haptics settings stay on your device. The code
+        examples are only text, and we don't see what you copy.
+      </p>
 
       <h3>How We Use Your Information</h3>
       <ul>
+        <li>To sign you in and keep your account safe</li>
+        <li>To show your profile and favorites on your devices</li>
         <li>
-          To provide and operate the Vexpo app and demonstrate the underlying
-          stack
+          To send sign-in codes, password resets and email change confirmations
         </li>
-        <li>To authenticate your identity and manage your sessions</li>
-        <li>
-          To deliver email verification codes, password resets, and email-change
-          confirmations
-        </li>
-        <li>To deliver push notifications when relevant events occur</li>
-        <li>To store the items and profile data you create in the app</li>
+        <li>To find and fix crashes, slow screens and other problems</li>
+        <li>To see which parts of the app people use</li>
       </ul>
 
+      <h3>Turning Off Diagnostics</h3>
+      <p>
+        Open Settings, then Privacy, and turn off Share Diagnostics. The app
+        stops sending crash reports, performance data and feedback.
+      </p>
+
       <h3>Third-Party Services</h3>
-      <p>We use the following third-party services:</p>
+      <p>We use these services to run the app:</p>
       <ul>
-        <li>Convex (backend, real-time data, file storage)</li>
-        <li>Better Auth (authentication and session management)</li>
-        <li>Resend (transactional email delivery)</li>
+        <li>Convex (backend, database and file storage)</li>
+        <li>Resend (email delivery)</li>
+        <li>Expo (app updates, crash reports, performance data and feedback)</li>
+        <li>Apple (App Store and Sign in with Apple)</li>
         <li>
-          Apple App Store and Apple Push Notification service (distribution and
-          notifications)
+          Have I Been Pwned (checks if a new password was in a known breach, and
+          only gets the first five characters of its hash, never the password)
         </li>
-        <li>Apple Sign In (optional authentication provider)</li>
       </ul>
       <p>
         These services have their own privacy policies governing their use of
         your data.
       </p>
 
-      <h3>Apple Sign In</h3>
+      <h3>Sign in with Apple</h3>
       <p>
-        If you sign in with Apple, you may choose to share your real email or
-        use Apple's Hide My Email relay. Either way, we receive a stable user
-        identifier from Apple and the email address you elect to share. We do
-        not receive your Apple ID password.
+        If you sign in with Apple, you can share your real email or use Apple's
+        Hide My Email. Either way, we get a stable identifier from Apple and the
+        email address you choose to share. We never get your Apple password.
+      </p>
+
+      <h3>Camera and Photos</h3>
+      <p>
+        The app only uses your camera or photos when you choose a profile photo,
+        and it only uploads the one you pick.
       </p>
 
       <h3>Data Sharing</h3>
       <p>
         We do not sell your personal information. We share data only with the
-        third-party services listed above as necessary to operate the app.
+        services listed above, and only as needed to run the app.
       </p>
 
       <h3>Data Retention and Deletion</h3>
-      <p>
-        Your data is retained for as long as your account is active. You may
-        delete your account at any time from Settings → Profile → Delete
-        Account, which permanently removes your profile, items, sessions, and
-        push tokens.
-      </p>
+      <ul>
+        <li>
+          <strong>Your account:</strong> we keep it for as long as you use it. You
+          can delete it at any time in Settings with Delete account. That signs you
+          out everywhere, and after 30 days your account, profile, photo and favorites
+          are permanently deleted. If you change your mind before then, sign in again
+          to restore it.
+        </li>
+        <li>
+          <strong>Guest data:</strong> you can discard it at any time in Settings,
+          and it's deleted after about a week without use.
+        </li>
+        <li>
+          <strong>Unconfirmed accounts:</strong> if you sign up and never enter the
+          code we email you, the account is deleted within about two days.
+        </li>
+        <li>
+          <strong>Diagnostics:</strong> Expo deletes them after about 90 days.
+        </li>
+        <li>
+          <strong>Feedback:</strong> Expo deletes its copy after about 90 days. We
+          keep our own copy, which isn't linked to your account, for as long as it
+          helps us improve the app.
+        </li>
+      </ul>
 
       <h3>Security</h3>
       <p>
-        We use industry-standard security measures to protect your data,
-        including TLS for all transport, Argon2 for password hashing, signed
-        Apple Sign In tokens, rate-limited authentication endpoints, and short
-        session lifetimes with automatic refresh.
+        Data is encrypted on its way between your device and our services.
+        Passwords and sign-in codes are stored hashed, sign-in attempts are
+        limited, and you can add two-factor sign-in or a passkey to your
+        account.
       </p>
 
       <h3>Children's Privacy</h3>

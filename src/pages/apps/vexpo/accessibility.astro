@@ -1,0 +1,85 @@
+---
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Layout from "@/layouts/Layout.astro";
+import { SITE } from "@/config";
+---
+
+<Layout
+  title={`Accessibility · Vexpo | ${SITE.title}`}
+  description="Ramon Claudio, LLC · Vexpo Accessibility Statement"
+>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content">
+    <section class="app-prose mb-28 max-w-app prose-img:border-0">
+      <h1 class="text-2xl tracking-wider sm:text-3xl">Accessibility</h1>
+      <p class="text-sm text-muted-foreground">Ramon Claudio, LLC · Vexpo</p>
+      <p class="text-sm text-muted-foreground">Last Updated: December 28, 2026</p>
+
+      <p>
+        Vexpo works with the accessibility settings you already have on your
+        iPhone or iPad, so there's nothing extra to turn on.
+      </p>
+
+      <h3>What the App Supports</h3>
+      <ul>
+        <li>
+          <strong>VoiceOver:</strong> buttons, fields and rows have labels, and the
+          ones that need it have a hint that says what happens when you tap them.
+        </li>
+        <li>
+          <strong>Voice Control:</strong> you can say the name you see on a button,
+          and many of them also answer to shorter names.
+        </li>
+        <li>
+          <strong>Larger Text:</strong> text grows with your device's text size, up
+          to the largest accessibility size. At the bigger sizes rows stack and decorative
+          icons hide, so the words have room.
+        </li>
+        <li>
+          <strong>Dark Interface:</strong> there's a full dark theme that follows
+          your device, or you can choose light or dark in the app.
+        </li>
+        <li>
+          <strong>Sufficient Contrast:</strong> every color has a light and a dark
+          version, plus stronger versions for when Increase Contrast is on.
+        </li>
+        <li>
+          <strong>Differentiate Without Color Alone:</strong> errors are written out
+          in words, and the heart fills in when you save a favorite, so you never
+          have to rely on color.
+        </li>
+        <li>
+          <strong>Reduced Motion:</strong> when Reduce Motion is on, screens stop sliding,
+          charts appear without animating and the symbol effects stay still.
+        </li>
+      </ul>
+
+      <h3>Controls Inside the App</h3>
+      <p>Under Settings, then Preferences:</p>
+      <ul>
+        <li>Appearance: system, light or dark</li>
+        <li>Reduce motion: follow your device, always on or always off</li>
+        <li>Haptic feedback: on or off</li>
+      </ul>
+
+      <h3>Not Applicable</h3>
+      <p>
+        Vexpo has no audio or video, so captions and audio descriptions don't
+        apply.
+      </p>
+
+      <h3>Reporting a Problem</h3>
+      <p>
+        If something in the app does not work with the assistive technology you
+        use, tell us and we will fix it. Email
+        <a href="mailto:team@ramonclaudio.com">team@ramonclaudio.com</a> with the feature
+        you were using and what happened. A report about accessibility gets
+        answered before anything else in the queue.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>

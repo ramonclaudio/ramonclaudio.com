@@ -14,73 +14,42 @@ const appSchema = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "iOS",
   description:
-    "Open-source Expo SDK 57 starter wiring Convex, Better Auth, and Resend end-to-end for iOS, from npm create to TestFlight.",
+    "An iPhone and iPad app for trying Expo UI components and copying their code, built on an open source Expo template.",
   url: appCanonical,
   author: { "@id": PERSON_ID },
 };
 
+const features = [
+  "Try 23 Expo UI components live and change their options",
+  "Copy or share the code for exactly what you see",
+  "Save your favorites and find them at the top of Home",
+  "Search for a component by name",
+  "Use all of it as a guest, or sign in with email, Apple or a passkey",
+];
+
 const stack = [
   {
-    name: "Expo SDK 57",
+    name: "Expo",
     description:
-      "React Native 0.86, async routes, native tabs, native SwiftUI via @expo/ui.",
+      "SDK 58 with Expo Router, Expo UI, widgets, updates and crash reports.",
   },
-  {
-    name: "Convex",
-    description:
-      "Real-time backend with reactive queries and component composition.",
-  },
+  { name: "Convex", description: "The database and the server code." },
   {
     name: "Better Auth",
     description:
-      "Email + password, email OTP, Apple Sign In, sessions, rate limits.",
+      "Sign-in with a password, email code, passkey, Apple or guest account.",
   },
   {
     name: "Resend",
-    description:
-      "Transactional email with auto-provisioned scoped key + webhook.",
+    description: "Sign-in codes, password resets and email changes.",
   },
-  {
-    name: "EAS",
-    description:
-      "Submit + workflows for production, preview, TestFlight, OTA updates.",
-  },
-];
-
-const features = [
-  "Sign-up and sign-in with email + password, OTP verification, Apple Sign In",
-  "Push notifications via APNs with token registration on sign-in",
-  "Universal links + deep-link routing with allowlist",
-  "Profile editing with avatar uploads to Convex storage",
-  "Items demo: create, complete, search with full-text indexing",
-  "Active sessions screen with device-by-device revocation",
-  "Welcome and onboarding on first launch",
-  "Theme switching (system, light, dark) with persisted preference",
-  "Rate limiting on every auth endpoint",
-  "OTA updates via EAS Update with fingerprint-based gating",
-  "iOS only. No NativeWind or Tailwind here.",
-];
-
-const setup = [
-  { cmd: "bun install", description: "install deps" },
-  {
-    cmd: "bun run setup",
-    description: "Convex + Better Auth + Resend + Apple + EAS, interactively",
-  },
-  { cmd: "eas credentials -p ios", description: "wire iOS credentials once" },
-  {
-    cmd: "bun run setup:asc",
-    description: "wire ASC API key for `eas submit`",
-  },
-  { cmd: "bun run convex:dev", description: "terminal 1" },
-  { cmd: "bun run ios", description: "terminal 2" },
 ];
 ---
 
 <Layout
   schema={[appSchema]}
   title={`Vexpo | ${SITE.title}`}
-  description="Open-source iOS template. Convex + Better Auth + Resend on Expo. Fork it and ship."
+  description="Try Expo UI components on your iPhone or iPad, change their options and copy the code into your own app."
 >
   <Header />
   <Breadcrumb />
@@ -90,35 +59,35 @@ const setup = [
         Vexpo
       </h1>
       <p class="text-sm italic text-muted-foreground">
-        Open-source iOS template. Convex on Expo.
+        Try Expo UI on your iPhone or iPad.
       </p>
       <p class="mt-4">
-        Vexpo is an iOS template that wires <a
-          href="https://expo.dev"
+        Vexpo lets you try <a
+          href="https://docs.expo.dev/versions/latest/sdk/ui/"
           class="text-foreground decoration-dashed underline-offset-4 hover:underline"
-          >Expo</a
-        >, <a
-          href="https://convex.dev"
-          class="text-foreground decoration-dashed underline-offset-4 hover:underline"
-          >Convex</a
-        >, and <a
-          href="https://better-auth.com"
-          class="text-foreground decoration-dashed underline-offset-4 hover:underline"
-          >Better Auth</a
-        > together so you don't have to set the same stack up by hand on every new
-        project.
-      </p>
-      <p class="mt-4">
-        Source: <a
-          href="https://github.com/ramonclaudio/vexpo"
-          class="text-foreground decoration-dashed underline-offset-4 hover:underline"
-          >github.com/ramonclaudio/vexpo</a
-        >
+          >Expo UI</a
+        > on your iPhone or iPad before you write any code. You open a
+        component, change its options and watch it update right there. When you
+        like what you see, you copy the code and paste it into your own Expo
+        app.
       </p>
     </section>
 
     <section class="pt-8 pb-6">
-      <h2 class="text-2xl font-semibold tracking-wide">[stack]</h2>
+      <h2 class="text-2xl font-semibold tracking-wide">[what you can do]</h2>
+      <ul class="mt-4 list-disc pl-6">
+        {features.map((f) => <li class="my-2 text-muted-foreground">{f}</li>)}
+      </ul>
+    </section>
+
+    <section class="pt-8 pb-6">
+      <h2 class="text-2xl font-semibold tracking-wide">[build your own]</h2>
+      <p class="mt-4">
+        The app is built on my open source template with the same name, so you
+        can start your own app from the same setup.
+      </p>
+      <pre
+        class="mt-4 overflow-x-auto rounded border border-border p-4 text-sm"><code>npx create-expo-app my-app --template @ramonclaudio/vexpo</code></pre>
       <ul class="mt-4">
         {
           stack.map((item) => (
@@ -129,27 +98,13 @@ const setup = [
           ))
         }
       </ul>
-    </section>
-
-    <section class="pt-8 pb-6">
-      <h2 class="text-2xl font-semibold tracking-wide">[features]</h2>
-      <ul class="mt-4 list-disc pl-6">
-        {features.map((f) => <li class="my-2 text-muted-foreground">{f}</li>)}
-      </ul>
-    </section>
-
-    <section class="pt-8 pb-6">
-      <h2 class="text-2xl font-semibold tracking-wide">[get started]</h2>
-      <ol class="mt-4 list-decimal pl-6">
-        {
-          setup.map((step) => (
-            <li class="my-2 text-muted-foreground">
-              <code class="text-foreground">{step.cmd}</code>:{" "}
-              {step.description}
-            </li>
-          ))
-        }
-      </ol>
+      <p class="mt-4">
+        The rest of the steps are in the <a
+          href="https://github.com/ramonclaudio/vexpo"
+          class="text-foreground decoration-dashed underline-offset-4 hover:underline"
+          >README on GitHub</a
+        >.
+      </p>
     </section>
 
     <section class="pt-8 pb-6 text-sm text-muted-foreground">
@@ -164,6 +119,12 @@ const setup = [
           href="/apps/vexpo/terms"
           class="text-foreground decoration-dashed underline-offset-4 hover:underline"
           >Terms</a
+        >
+        {" · "}
+        <a
+          href="/apps/vexpo/accessibility"
+          class="text-foreground decoration-dashed underline-offset-4 hover:underline"
+          >Accessibility</a
         >
         {" · "}
         <a
