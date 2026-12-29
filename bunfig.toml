@@ -2,3 +2,4 @@ telemetry = false
 
 [install]
 peer = false
+minimumReleaseAge = 259200
