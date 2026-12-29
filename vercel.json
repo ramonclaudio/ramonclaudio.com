@@ -9,8 +9,8 @@
       "permanent": true
     },
     {
-      "source": "/apps/:app(pourveyor|vexpo)/:page*",
-      "destination": "https://rmncldyo.com/apps/:app/:page*",
+      "source": "/apps/(pourveyor|vexpo)(/.*)?",
+      "destination": "https://rmncldyo.com/apps/$1$2",
       "permanent": true
     },
     {
