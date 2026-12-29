@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "7,200+ total downloads · @ramonclaudio/vexpo + create-vexpo on npm",
     featured: true,
     status: "maintained",
-    liveUrl: "/apps/vexpo",
+    liveUrl: "https://rmncldyo.com/apps/vexpo",
     liveLabel: "App page",
   },
   {
