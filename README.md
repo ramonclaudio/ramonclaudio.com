@@ -19,7 +19,7 @@ bun run format        # format with oxfmt
 bun run lint          # lint with oxlint
 ```
 
-Requires Node.js 24+ and Bun.
+Requires Node.js 26 and Bun.
 
 ## Structure
 
