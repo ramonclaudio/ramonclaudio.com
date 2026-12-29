@@ -31,21 +31,8 @@ function reflectPreference() {
     .querySelector("#theme-btn-mobile")
     ?.setAttribute("aria-label", themeValue);
 
-  // Get a reference to the body element
-  const body = document.body;
-
-  // Check if the body element exists before using getComputedStyle
-  if (body) {
-    // Get the computed styles for the body element
-    const computedStyles = window.getComputedStyle(body);
-
-    // Get the background color property
-    const bgColor = computedStyles.backgroundColor;
-
-    // Set the background color in <meta theme-color ... />
-    document
-      .querySelector("meta[name='theme-color']")
-      ?.setAttribute("content", bgColor);
+  for (const meta of document.querySelectorAll("meta[name='theme-color']")) {
+    meta.setAttribute("content", themeValue === "dark" ? "#0a0a0a" : "#ffffff");
   }
 }
 
