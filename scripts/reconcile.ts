@@ -470,9 +470,9 @@ replaceBlock(
 // contributions.md's patches sections mirror the patches README's ledger but
 // their wording is editorial, so they can't be generated. Check the PR sets
 // match instead: README Open rows against the site's "### Open" bullets, and
-// README Merged rows still marked `unreleased` against "### Merged". Rows
-// with a real Fixed-in version are Dropped history, left editorial. A row's
-// own PR link is the last /pull/ link in it.
+// README Merged rows still marked `unreleased` against "### Merged, not
+// released yet". Rows with a real Fixed-in version are released, left
+// editorial. A row's own PR link is the last /pull/ link in it.
 const prKey = (pr: { owner: string; repo: string; number: number }) =>
   `${pr.owner}/${pr.repo}#${pr.number}`;
 const ledgerSet = (
@@ -494,11 +494,11 @@ const parity: [string, Set<string>, Set<string>][] = [
     bulletSet(cmText, "### Open"),
   ],
   [
-    "Merged",
+    "Merged, not released yet",
     ledgerSet(
       parseMergedRows(patchesReadme).filter(r => r.marker === "unreleased"),
     ),
-    bulletSet(cmText, "### Merged"),
+    bulletSet(cmText, "### Merged, not released yet"),
   ],
 ];
 for (const [name, readmeSet, cmSet] of parity) {
