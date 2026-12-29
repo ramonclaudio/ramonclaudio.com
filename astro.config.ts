@@ -42,7 +42,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       namespaces: { news: false, video: false, xhtml: false },
-      filter: page => !/\/(privacy|terms)\/?$/.test(page),
+      filter: page => !/\/(privacy|terms|search)\/?$/.test(page),
       serialize(item) {
         const path = new URL(item.url).pathname;
         if (path === "/") item.priority = 1.0;

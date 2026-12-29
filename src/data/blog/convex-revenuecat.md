@@ -1,5 +1,5 @@
 ---
-author: Ray
+author: Ramon Claudio
 pubDatetime: 2026-04-02T23:00:00Z
 title: "Building convex-revenuecat: Server-Side Entitlements for Convex"
 slug: building-convex-revenuecat
@@ -23,7 +23,7 @@ npm install convex-revenuecat
 
 Convex happened to be running a [component authoring challenge](https://www.convex.dev/component-authoring?ref=ramonclaudio.com) at the same time, so I submitted what I had. It got accepted, won a $100 gift card, and is now listed on [convex.dev/components](https://www.convex.dev/components/ramonclaudio-convex-revenuecat). I'd already been PRing bug fixes to their better-auth component ([#218](https://github.com/get-convex/better-auth/pull/218), [#245](https://github.com/get-convex/better-auth/pull/245), [#267](https://github.com/get-convex/better-auth/pull/267), [#278](https://github.com/get-convex/better-auth/pull/278)) so I was deep in the Convex ecosystem already.
 
-### How it works
+## How it works
 
 RevenueCat emits a webhook for every subscription event: purchase, renewal, cancellation, pause, transfer, refund, and around a dozen others. The component registers one HTTP handler at `/webhooks/revenuecat`. On each POST it does four things before dispatch:
 
@@ -34,7 +34,7 @@ RevenueCat emits a webhook for every subscription event: purchase, renewal, canc
 
 Each handler upserts into the right table (`customers`, `subscriptions`, `entitlements`, `invoices`, `virtualCurrencyBalances`, `experimentEnrollments`, etc.), then records a before/after snapshot of the user's entitlement state in `webhookEvents` so any transition can be audited. The whole thing runs inside a single Convex mutation, so every write in one event either lands or none do.
 
-### Entitlement checks
+## Entitlement checks
 
 `hasEntitlement` is a Convex query. Queries are reactive by default, so any UI bound to it updates the moment a webhook flips the state:
 
@@ -53,7 +53,7 @@ export const checkPremium = query({
 
 No polling, no client-side state to invalidate, no REST call to RevenueCat on the read path.
 
-### The edge cases
+## The edge cases
 
 The happy path was the easy part, and the subtleties are buried in the RC docs.
 
@@ -61,7 +61,7 @@ The one that got me was cancellation. I assumed it revoked access, but the user 
 
 Refunds revoke immediately. RC sends a `CANCELLATION` with `cancel_reason: "CUSTOMER_SUPPORT"`, the component picks that up and expires the entitlement right away instead of waiting for the billing window to close. Transfers are the trickiest of the bunch, since a single webhook deactivates on one `appUserId` and activates on another in the same mutation.
 
-### Transition hooks
+## Transition hooks
 
 When an entitlement flips between active and not-active, the component fires user-supplied callbacks. They fire exactly once per `(appUserId, entitlementId)` transition regardless of the trigger (`INITIAL_PURCHASE`, `RENEWAL`, `REFUND_REVERSED`, a transfer, or a sync), and the `sourceEventType` arg tells you which. Handy for "thanks for subscribing" emails, feature-flag backfills, or revenue logging without duplicating logic across every event handler.
 
@@ -75,7 +75,7 @@ const revenuecat = new RevenueCat(components.revenuecat, {
 });
 ```
 
-### Sync
+## Sync
 
 I left sync out of the initial release on purpose. Webhooks only, one data path, keep it simple.
 
@@ -83,8 +83,8 @@ Then someone [opened an issue](https://github.com/ramonclaudio/convex-revenuecat
 
 Same transition hooks fire on sync-driven transitions with `sourceEventType: "SYNC"`.
 
-### Where it is now
+## Where it is now
 
 First release was January 2026. 17 versions later, north of 21,000 downloads on npm. Listed on the [Convex Components Directory](https://www.convex.dev/components/ramonclaudio-convex-revenuecat). [Source](https://github.com/ramonclaudio/convex-revenuecat).
 
-\- Ray
+\- Ramon Claudio
