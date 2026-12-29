@@ -115,13 +115,13 @@ const repos = new Set(
 );
 for (const c of [...dataMerged, ...dataOpen]) repos.add(c.repo);
 
-// PRs to a CUTOFF_REPOS repo opened from CUTOFF_DATE on are out of scope for
+// PRs to an expo/* repo opened from CUTOFF_DATE on are out of scope for
 // this list and never enter the data.
 //
 // Keyed on when the PR was opened, not when it merged, so the two opened before
 // the cutoff stay counted however long review takes. A merge-date rule would
 // drop them the day they land.
-const CUTOFF_REPOS = new Set(["expo/expo", "expo/eas-cli"]);
+const CUTOFF_OWNER = "expo/";
 const CUTOFF_DATE = "2026-07-20";
 
 const live: LivePR[] = (
@@ -167,7 +167,11 @@ const live: LivePR[] = (
 )
   .flat()
   .filter(
-    p => !(CUTOFF_REPOS.has(p.repo) && p.createdAt.slice(0, 10) >= CUTOFF_DATE),
+    p =>
+      !(
+        p.repo.startsWith(CUTOFF_OWNER) &&
+        p.createdAt.slice(0, 10) >= CUTOFF_DATE
+      ),
   );
 
 // Meta's codesync bot lands PRs via internal import, so GitHub reports CLOSED
@@ -280,7 +284,7 @@ for (const c of dataMerged)
     const l = liveByKey.get(key(c));
     if (!l)
       throw new Error(
-        `${key(c)} not found on GitHub, refusing to reconcile. Either the search index dropped it, or it is a PR to ${[...CUTOFF_REPOS].join(" or ")} opened on or after ${CUTOFF_DATE} and the cutoff above excludes it, in which case delete the entry from contributions.ts`,
+        `${key(c)} not found on GitHub, refusing to reconcile. Either the search index dropped it, or it is a PR to ${CUTOFF_OWNER}* opened on or after ${CUTOFF_DATE} and the cutoff above excludes it, in which case delete the entry from contributions.ts`,
       );
     act(
       `contributions.ts: ${key(c)} is listed merged but GitHub says ${l.state}${fixMode ? ", removed" : ""}`,
@@ -472,8 +476,8 @@ replaceBlock(
 
 // contributions.md's patches sections mirror the patches README's ledger but
 // their wording is editorial, so they can't be generated. Check the PR sets
-// match instead: README Open rows against the site's "#### Open" bullets, and
-// README Merged rows still marked `unreleased` against "#### Merged". Rows
+// match instead: README Open rows against the site's "### Open" bullets, and
+// README Merged rows still marked `unreleased` against "### Merged". Rows
 // with a real Fixed-in version are Dropped history, left editorial. A row's
 // own PR link is the last /pull/ link in it.
 const prKey = (pr: { owner: string; repo: string; number: number }) =>
@@ -483,7 +487,7 @@ const ledgerSet = (
 ) => new Set(rows.flatMap(r => (r.pr ? [prKey(r.pr)] : [])));
 const bulletSet = (text: string, header: string) =>
   new Set(
-    pageSection(text, header, "#### ")
+    pageSection(text, header, "### ")
       .split("\n")
       .filter(l => l.startsWith("- "))
       .map(lastPullLink)
@@ -494,14 +498,14 @@ const parity: [string, Set<string>, Set<string>][] = [
   [
     "Open",
     ledgerSet(parseOpenRows(patchesReadme)),
-    bulletSet(cmText, "#### Open"),
+    bulletSet(cmText, "### Open"),
   ],
   [
     "Merged",
     ledgerSet(
       parseMergedRows(patchesReadme).filter(r => r.marker === "unreleased"),
     ),
-    bulletSet(cmText, "#### Merged"),
+    bulletSet(cmText, "### Merged"),
   ],
 ];
 for (const [name, readmeSet, cmSet] of parity) {

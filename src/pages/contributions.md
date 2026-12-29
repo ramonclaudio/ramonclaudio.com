@@ -6,7 +6,7 @@ description: "63 PRs merged across 12 upstream repos, plus a public patches repo
 
 63 PRs merged across 12 upstream repos. Plus a public [patches](https://github.com/ramonclaudio/patches) repo with 70 patches, drop-in for Bun, npm, pnpm, and Yarn, plus source-only ones for CI, docs, and native code. I find the bug, file the upstream PR, and drop the patch into the repo so my projects, and anyone else hitting the same bug, can ship without waiting for the merge to land. When the fix lands in a release, I bump the dep and delete the patch. Every merged PR listed here shipped as a patch first.
 
-### Merged PRs
+## Merged PRs
 
 <!-- contributions:start -->
 
@@ -83,23 +83,21 @@ description: "63 PRs merged across 12 upstream repos, plus a public patches repo
 - napi-rs/napi-rs (1 PR): [#3189](https://github.com/napi-rs/napi-rs/pull/3189) cross-compile regression in the v3 CLI rewrite. When `--cross-compile` (or `-x`) was passed for a linux or darwin target, `pickBinary()` in `cli/src/api/build.ts` skipped `cargo-zigbuild` if host platform, arch, and abi matched target, logged a warning, then silently fell through to `cargo build`. The whole point of `--cross-compile` on a native build is to pin a lower glibc via zig's linker. Without it, building `x86_64-unknown-linux-gnu` on `ubuntu-latest` (glibc 2.39) produced binaries incompatible with glibc < 2.35 systems like Amazon Linux 2023 (glibc 2.34) and Vercel's build container. v2 had this fix in #1432 (resolving #1430) but it wasn't carried over during the v3 rewrite in #1492. Fix removes the platform-match conditions in the `else` branch of `pickBinary()` so `--cross-compile` always uses `cargo-zigbuild` for non-Windows targets
 <!-- contributions:end -->
 
-### Open PRs
+## Open PRs
 
 Filed and waiting on review. Patches for each one live in [ramonclaudio/patches](https://github.com/ramonclaudio/patches) so my projects aren't blocked in the meantime.
 
 <!-- open-prs:start -->
 
-- [microsoft/react-native-macos#3078](https://github.com/microsoft/react-native-macos/pull/3078): accept `React.ComponentRef` as a command's first argument in codegen.
-- [oven-sh/bun#30855](https://github.com/oven-sh/bun/pull/30855): make `bun.lock` come out the same every run, and stop `bun add X@version` being ignored for peer deps.
 - [better-auth/better-auth#9345](https://github.com/better-auth/better-auth/pull/9345): preserve the current session on `change-password` when `revokeOtherSessions` is set.
 - [shadcn-ui/ui#10364](https://github.com/shadcn-ui/ui/pull/10364): strip control characters from `prompts` text input so pasted hidden bytes don't break the CLI.
 <!-- open-prs:end -->
 
-### Patches
+## Patches
 
 Drop-in for Bun, npm, pnpm, and Yarn. Source-only patches for CI, docs, and native code apply with `git apply`.
 
-#### Open
+### Open
 
 PRs still in review upstream. Every one has a live patch in the repo.
 
@@ -112,13 +110,13 @@ PRs still in review upstream. Every one has a live patch in the repo.
 - `shadcn` `4.7.0`: Strip C0 control characters (`0x00`-`0x1F`) and DEL (`0x7F`) from `prompts` text input via a wrapper every command routes through. On macOS, `Cmd+Delete` to clear the default name sends `Ctrl+U` (`\x15`), which `prompts` inserts as a literal byte and turns into names like `\x15my-app`. [shadcn-ui/ui#10364](https://github.com/shadcn-ui/ui/pull/10364)
 - `bun` `1.3.13`: Switch the `labels` input in `update-root-certs.yml` from a YAML sequence to the pipe-delimited string `peter-evans/create-pull-request` expects. The sequence form made GitHub Actions reject the workflow with `A sequence was not expected` on every push. [oven-sh/bun#27086](https://github.com/oven-sh/bun/pull/27086)
 
-#### Merged
+### Merged
 
 Merged upstream but not in a released version yet, so the patch stays live.
 
 - `expo-router` `57.0.3`: Add `testID` and `accessibilityLabel` props to `NativeTabs.Trigger`. `testID` maps to the tab bar item's `accessibilityIdentifier` on iOS and its view tag on Android so XCUITest and Maestro can target tabs, and `accessibilityLabel` sets the item's screen-reader label. [expo/expo#47472](https://github.com/expo/expo/pull/47472)
 
-#### Dropped
+### Dropped
 
 PR merged, patch deleted, dep bumped.
 
