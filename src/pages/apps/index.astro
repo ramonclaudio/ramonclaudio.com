@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { SITE } from "@/config";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -45,7 +46,10 @@ const apps = [
 ];
 ---
 
-<Layout title="Apps | Ray" description="iOS apps and open-source templates.">
+<Layout
+  title={`Apps | ${SITE.title}`}
+  description="iOS apps and open-source templates by Ramon Claudio."
+>
   <Header />
   <Breadcrumb />
   <main id="main-content" class="mx-auto w-full max-w-app px-4 pb-12">
@@ -55,7 +59,12 @@ const apps = [
       </h1>
       <p>
         iOS apps. {apps.length} total: two hackathon submissions, an open-source
-        starter template, and a coffee guide built on it.
+        starter template, and a coffee guide built on it. They're published by my
+        company, <a
+          href="https://rmncldyo.com"
+          class="text-foreground underline decoration-dashed underline-offset-4"
+          >RMNCLDYO, LLC</a
+        >.
       </p>
       <ul class="mt-6">
         {

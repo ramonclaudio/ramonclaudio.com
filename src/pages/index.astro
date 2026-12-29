@@ -37,12 +37,12 @@ const codeParts = (title: string) =>
 const codeClass = "rounded bg-muted px-1 py-0.5 text-xs";
 ---
 
-<Layout title="Ray · Developer Tools Engineer" profilePage>
+<Layout title="Ramon Claudio · Developer Tools Engineer" profilePage>
   <Header />
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        [about.ray]
+      <h1 class="my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl">
+        [ramon.claudio]
       </h1>
       <a
         href="/rss.xml"
@@ -59,8 +59,8 @@ const codeClass = "rounded bg-muted px-1 py-0.5 text-xs";
       </a>
 
       <p>
-        Hi, I'm Ray. Developer tools engineer in NYC, building since 2013. CLIs and
-        build tooling. Most of my <a
+        Hi, I'm Ramon Claudio. Developer tools engineer in NYC, building since
+        2013. CLIs and build tooling. Most of my <a
           href="/projects"
           class="text-foreground underline decoration-dashed underline-offset-4"
           >projects</a
@@ -80,7 +80,7 @@ const codeClass = "rounded bg-muted px-1 py-0.5 text-xs";
         {stats.merged} PRs merged across {stats.mergedRepos} repos · {
           stats.expo
         } to <a
-          href="https://github.com/expo/expo/pulls?q=is%3Apr+author%3Aramonclaudio+is%3Amerged"
+          href="https://github.com/expo/expo/pulls?q=is%3Apr+author%3Aramonclaudio+is%3Amerged+created%3A%3C2026-07-20"
           target="_blank"
           rel="noopener noreferrer"
           class="text-foreground decoration-dashed underline-offset-4 hover:underline"
@@ -335,29 +335,22 @@ const codeClass = "rounded bg-muted px-1 py-0.5 text-xs";
 <script>
   import { ThinkingAnimation } from "@/utils/thinkingAnimation";
 
-  document.addEventListener("astro:page-load", () => {
-    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
-      ?.dataset?.layout;
-    if (indexLayout) {
-      sessionStorage.setItem("backUrl", "/");
-    }
+  const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+    ?.dataset?.layout;
+  if (indexLayout) {
+    sessionStorage.setItem("backUrl", "/");
+  }
 
-    const thinkingDiv = document.querySelector(
-      "#thinking",
-    ) as HTMLElement | null;
+  const thinkingDiv = document.querySelector(
+    "#thinking",
+  ) as HTMLElement | null;
 
-    if (thinkingDiv) {
-      const animation = new ThinkingAnimation({
-        dotsElement: document.querySelector("#dots"),
-        timerElement: document.querySelector("#timer"),
-        tokensElement: document.querySelector("#tokens"),
-        thinkingContainer: thinkingDiv,
-      });
-
-      // Clean up on page navigation
-      document.addEventListener("astro:before-swap", () => {
-        animation.destroy();
-      });
-    }
-  });
+  if (thinkingDiv) {
+    new ThinkingAnimation({
+      dotsElement: document.querySelector("#dots"),
+      timerElement: document.querySelector("#timer"),
+      tokensElement: document.querySelector("#tokens"),
+      thinkingContainer: thinkingDiv,
+    });
+  }
 </script>

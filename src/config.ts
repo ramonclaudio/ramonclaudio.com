@@ -1,10 +1,9 @@
 export const SITE = {
   website: "https://ramonclaudio.com",
-  author: "Ray",
+  author: "Ramon Claudio",
   profile: "https://ramonclaudio.com",
-  desc: "Developer tools engineer in NYC. CLIs and build tooling, plus React Native apps on Expo with Convex and Better Auth. Upstream fixes to Expo, React Native, Bun, Convex, shadcn/ui.",
-  title: "Ray",
-  ogImage: "ramonclaudio-og.jpg",
+  desc: "Ramon Claudio is a developer tools engineer in NYC working on CLIs, build tooling and React Native apps, with fixes merged into Expo, React Native and Bun.",
+  title: "Ramon Claudio",
   lightAndDarkMode: true,
   postPerIndex: 20,
   postPerPage: 20,

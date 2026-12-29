@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Hr from "@/components/Hr.astro";
+import { SITE } from "@/config";
 import { projects } from "@/data/projects";
 
 const featured = projects.filter((p) => p.featured);
@@ -27,8 +28,8 @@ const projectsList = {
 ---
 
 <Layout
-  title="Projects | Ray"
-  description="Open source projects, CLIs, and build tooling by Ray"
+  title={`Projects | ${SITE.title}`}
+  description="Open source projects, CLIs, and build tooling by Ramon Claudio."
   schema={[projectsList]}
 >
   <Header />

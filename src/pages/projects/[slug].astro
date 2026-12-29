@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import IconGitHub from "@/assets/icons/IconGitHub.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { SITE } from "@/config";
 import { projects, type ProjectStatus } from "@/data/projects";
 import { PERSON_ID } from "@/utils/schema";
 
@@ -57,7 +58,7 @@ const backstoryParagraphs =
 ---
 
 <Layout
-  title={`${project.name} | Ray`}
+  title={`${project.name} | ${SITE.title}`}
   description={project.description}
   schema={[projectSchema]}
 >

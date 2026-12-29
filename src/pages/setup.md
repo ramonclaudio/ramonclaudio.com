@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/AboutLayout.astro
 title: "Setup"
-description: "Ray's daily-driver setup: editor, terminal, CLI tools, keyboard, and coffee gear. Updated as things change."
+description: "Ramon Claudio's daily-driver setup: editor, terminal, CLI tools, keyboard, and coffee gear. Updated as things change."
 ---
 
 Everything I use to build, write, and ship. Updated as things change.
 
-### Hardware
+## Hardware
 
 I type on a [Keychron Q10 Max](https://www.keychron.com/products/keychron-q10-max-alice-layout-qmk-via-wireless-custom-mechanical-keyboard). Alice layout, wireless, QMK. The split ergo layout fixed the wrist pain I was getting from flat keyboards. When I'm working from a coffee shop I bring the [NuPhy Air75 V3](https://nuphy.com/products/nuphy-air75-v3), thin enough to fit in my bag without thinking about it.
 
@@ -14,13 +14,13 @@ Mouse is a [Logitech MX Vertical](https://www.logitech.com/en-us/products/mice/m
 
 All of this runs on a [MacBook Pro 14" M4 Pro](https://www.apple.com/shop/buy-mac/macbook-pro). Everything I need fits in an [Arc'teryx Aerios 35](https://arcteryx.com/us/en/shop/aerios-35-backpack-9588). Laptop, charger, keyboard, water bottle, and still room for a layer.
 
-### Apps
+## Apps
 
 [Zed](https://zed.dev/) is my editor. It's fast and does what I want from an editor. [Ghostty](https://ghostty.org/) is my terminal, GPU-accelerated and native on macOS, with the config in a text file. I run zsh with a [starship](https://starship.rs/) prompt, plus [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting).
 
 [Helium](https://helium.computer/) for browsing.
 
-### Skills
+## Skills
 
 I built 9 plugins for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and open sourced them all at [ramonclaudio/skills](https://github.com/ramonclaudio/skills). Context kept vanishing between sessions, commits took too many steps, and there was no good way to audit a codebase or coordinate parallel agents, so I built the tools I wanted. `/plugin marketplace add ramonclaudio/skills` installs the whole set.
 
@@ -32,7 +32,7 @@ The three I reach for every day:
 
 [qmd](https://github.com/ramonclaudio/skills/tree/main/plugins/qmd) extends [`@tobilu/qmd`](https://github.com/tobi/qmd) into an MCP server with 21 `/qmd:*` commands wired up for both Claude Code and Codex. Clones GitHub repos, indexes them with BM25 + vector + hybrid search, and exposes a `query` tool so the model checks the source before guessing. Convex, Expo, AI SDK, Better Auth, RevenueCat, Remotion, Ghostty, and the Claude Code docs all indexed locally. SQLite for storage, GGUF models for embeddings. The point is to give Claude and Codex more real source to read on every task instead of having them guess.
 
-### Stack
+## Stack
 
 I'm full-stack TypeScript. I default to [Bun](https://bun.com/) for runtime, package manager, and test runner. When Bun hits a bug or a library or platform doesn't support it (not abnormal), I fall back to [pnpm](https://pnpm.io/), then [npm](https://www.npmjs.com/), and only [yarn](https://yarnpkg.com/) if I have to. [uv](https://github.com/astral-sh/uv) for Python, which is rare these days.
 
@@ -46,7 +46,7 @@ Desktop is [Tauri](https://tauri.app/) with Rust. Small binaries and a native we
 
 Linting is Oxlint and Oxfmt for TypeScript, Ruff for Python. Type checking with tsgo or tsc for TypeScript, ty for Python.
 
-### CLI Tools
+## CLI Tools
 
 I've replaced most of the default Unix tools with faster Rust alternatives. I'll usually try the Rust version of a tool when I see one.
 
@@ -58,7 +58,7 @@ I've replaced most of the default Unix tools with faster Rust alternatives. I'll
 
 [duf](https://github.com/muesli/duf) and [dust](https://github.com/bootandy/dust) for disk usage, [btm](https://github.com/ClementTsang/bottom) for system monitoring, [procs](https://github.com/dalance/procs) instead of ps, [trash](https://github.com/sindresorhus/trash-cli) instead of rm. [hyperfine](https://github.com/sharkdp/hyperfine) for benchmarking.
 
-### Coffee
+## Coffee
 
 V60 pour over most days, [AeroPress](https://aeropress.com/products/aeropress-coffee-maker) when I want something different. Looking at getting an [Orea](https://usa-shop.orea.uk/products/o1-brewer). I follow the [James Hoffmann technique](https://www.youtube.com/watch?v=AI4ynXzkSQo). [1Zpresso ZP6](https://1zpresso.coffee/zp6/) grinder, [Fellow Stagg EKG Pro](https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle) kettle, [Third Wave Water](https://thirdwavewater.com/) with a dialed-in mineral formula. I drink it out of a [KH Wurtz](https://khwurtz.dk/) cup I [picked up at La Cabra](https://us.lacabra.com/products/kh-wurtz-cup-dark).
 

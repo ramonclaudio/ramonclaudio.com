@@ -13,7 +13,10 @@ const posts = await getCollection("blog", ({ data }) => !data.draft);
 let tags = getUniqueTags(posts);
 ---
 
-<Layout title={`Tags | ${SITE.title}`}>
+<Layout
+  title={`Tags | ${SITE.title}`}
+  description="Every tag used in posts by Ramon Claudio."
+>
   <Header />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
     <ul>
