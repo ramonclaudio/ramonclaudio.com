@@ -130,6 +130,7 @@ export default async post => {
             type: "div",
             props: {
               style: {
+                position: "relative",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -157,6 +158,7 @@ export default async post => {
                         style: {
                           fontSize: 72,
                           fontWeight: "bold",
+                          margin: "16px 0",
                           maxHeight: "84%",
                           overflow: "hidden",
                         },
@@ -179,13 +181,6 @@ export default async post => {
                             props: {
                               children: [
                                 "by ",
-                                {
-                                  type: "span",
-                                  props: {
-                                    style: { color: "transparent" },
-                                    children: '"',
-                                  },
-                                },
                                 {
                                   type: "span",
                                   props: {
