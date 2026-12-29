@@ -21,7 +21,7 @@ No Convex component existed, so I built one during the hackathon as a side proje
 npm install convex-revenuecat
 ```
 
-Convex happened to be running a [component authoring challenge](https://www.convex.dev/component-authoring?ref=ramonclaudio.com) at the same time, so I submitted what I had. It got accepted, won a $100 gift card, and is now listed on [convex.dev/components](https://www.convex.dev/components/ramonclaudio-convex-revenuecat). I'd already been PRing bug fixes to their better-auth component ([#218](https://github.com/get-convex/better-auth/pull/218), [#245](https://github.com/get-convex/better-auth/pull/245), [#267](https://github.com/get-convex/better-auth/pull/267), [#278](https://github.com/get-convex/better-auth/pull/278)) so I was deep in the Convex ecosystem already.
+Convex happened to be running a [component authoring challenge](https://www.convex.dev/component-authoring?ref=ramonclaudio.com) at the same time, so I submitted what I had. It got accepted, won a $100 gift card, and is now listed on [convex.dev/components](https://www.convex.dev/components/ramonclaudio-convex-revenuecat). I'd already been PRing bug fixes to their better-auth component ([#218](https://github.com/convex/better-auth/pull/218), [#245](https://github.com/convex/better-auth/pull/245), [#267](https://github.com/convex/better-auth/pull/267), [#278](https://github.com/convex/better-auth/pull/278)) so I was deep in the Convex ecosystem already.
 
 ## How it works
 

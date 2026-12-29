@@ -123,6 +123,7 @@ for (const c of [...dataMerged, ...dataOpen]) repos.add(c.repo);
 // drop them the day they land.
 const CUTOFF_OWNER = "expo/";
 const CUTOFF_DATE = "2026-07-20";
+const SKIPPED = new Set(["react/react-native#59834"]);
 
 const live: LivePR[] = (
   await Promise.all(
@@ -168,6 +169,7 @@ const live: LivePR[] = (
   .flat()
   .filter(
     p =>
+      !SKIPPED.has(key(p)) &&
       !(
         p.repo.startsWith(CUTOFF_OWNER) &&
         p.createdAt.slice(0, 10) >= CUTOFF_DATE
@@ -388,9 +390,9 @@ const canon = {
   mergedRepos: distinct(orderedMerged),
   expo: repoCount("expo/expo"),
   shadcn: repoCount("shadcn-ui/ui"),
-  convexBetterAuth: repoCount("get-convex/better-auth"),
+  convexBetterAuth: repoCount("convex/better-auth"),
   betterAuth: repoCount("better-auth/better-auth"),
-  hermes: repoCount("facebook/hermes"),
+  hermes: repoCount("meta/hermes"),
   fumadocs: repoCount("fuma-nama/fumadocs"),
   compilerRs: repoCount("withastro/compiler-rs"),
   reactNative: repoCount("react/react-native"),
@@ -524,11 +526,11 @@ const COUNTED: { key: Key; repo: string; label: string }[] = [
   { key: "shadcn", repo: "shadcn-ui/ui", label: "shadcn-ui/ui" },
   {
     key: "convexBetterAuth",
-    repo: "get-convex/better-auth",
-    label: "get-convex/better-auth",
+    repo: "convex/better-auth",
+    label: "convex/better-auth",
   },
   { key: "betterAuth", repo: "better-auth/better-auth", label: "better-auth" },
-  { key: "hermes", repo: "facebook/hermes", label: "hermes" },
+  { key: "hermes", repo: "meta/hermes", label: "hermes" },
   { key: "fumadocs", repo: "fuma-nama/fumadocs", label: "fumadocs" },
   {
     key: "compilerRs",
@@ -607,7 +609,7 @@ const CHECKS: Check[] = [
   // two Selected-PRs bullets restate their repo's count in prose
   {
     file: "src/pages/resume.md",
-    re: /\[get-convex\/better-auth\]\([^)]+\): (\d+) merged PRs/g,
+    re: /\[convex\/better-auth\]\([^)]+\): (\d+) merged PRs/g,
     key: "convexBetterAuth",
   },
   {
@@ -617,7 +619,7 @@ const CHECKS: Check[] = [
   },
   {
     file: "resume/resume.typ",
-    re: /\[get-convex\/better-auth\]\]: (\d+) merged PRs/g,
+    re: /\[convex\/better-auth\]\]: (\d+) merged PRs/g,
     key: "convexBetterAuth",
   },
   {
