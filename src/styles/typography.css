@@ -13,8 +13,12 @@
       @apply mb-3 text-foreground;
     }
 
+    h2 {
+      @apply mt-8 text-xl/8 font-semibold italic;
+    }
+
     h3 {
-      @apply italic;
+      @apply mt-6 text-base/6;
     }
 
     p,
@@ -105,6 +109,11 @@
       font-weight: var(--shiki-dark-font-weight) !important;
       text-decoration: var(--shiki-dark-text-decoration) !important;
     }
+  }
+
+  .astro-code span[style*="--shiki-light:#C2C3C5"] {
+    --shiki-light: #6b7280 !important;
+    --shiki-dark: #7f9494 !important;
   }
 
   /* Styles for Shiki transformers */

@@ -67,20 +67,13 @@ function setThemeFeature() {
   });
 }
 
-document.addEventListener("astro:page-load", setThemeFeature);
+document.addEventListener("DOMContentLoaded", setThemeFeature);
 
-// Set theme-color value before page transition
-// to avoid navigation bar color flickering in Android dark mode
-document.addEventListener("astro:before-swap", (event) => {
-  event.newDocument.firstElementChild.setAttribute("data-theme", themeValue);
-
-  const bgColor = document
-    .querySelector("meta[name='theme-color']")
-    ?.getAttribute("content");
-
-  event.newDocument
-    .querySelector("meta[name='theme-color']")
-    ?.setAttribute("content", bgColor);
+// A page restored by the back button keeps the theme it was left with
+window.addEventListener("pageshow", ({ persisted }) => {
+  if (!persisted) return;
+  themeValue = localStorage.getItem("theme") ?? themeValue;
+  reflectPreference();
 });
 
 // sync with system changes

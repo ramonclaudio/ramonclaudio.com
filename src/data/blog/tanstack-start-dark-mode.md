@@ -1,5 +1,5 @@
 ---
-author: Ray
+author: Ramon Claudio
 pubDatetime: 2026-04-12T16:00:00Z
 modDatetime: 2026-04-21T12:25:00Z
 title: "Dark Mode in TanStack Start with shadcn (and the PR)"
@@ -23,7 +23,7 @@ shadcn has [dark mode docs](https://ui.shadcn.com/docs/dark-mode) for Next.js, V
 
 Over the past few months I've wired dark mode into TanStack Start projects at least a dozen times. Each time I'd end up with some variation of the same workaround: an inline `<script>` in the head, a React context for state, and a lot of hoping the two stayed in sync. It worked, but it was always duct tape. There was no canonical pattern to point at.
 
-### I'm not the only one
+## I'm not the only one
 
 [shadcn-ui/ui#7055](https://github.com/shadcn-ui/ui/issues/7055) was opened in March 2025 asking for dark mode docs for React Router v7 and TanStack Start. A commenter tried the Vite guide and hit `localStorage is not defined` during SSR. The OP eventually self-closed it with "just use next-themes."
 
@@ -41,7 +41,7 @@ Everyone hits the same wall, and nobody has landed on one fix.
 
 I decided to go find the canonical answer.
 
-### How TanStack does it
+## How TanStack does it
 
 I cloned the [TanStack Router repo](https://github.com/TanStack/router) and grepped every `start-*` example for theme handling. Most of them don't have a toggle at all, just `color-scheme: light dark` in CSS and `dark:` variants driven by `prefers-color-scheme`. Pure CSS, no JavaScript.
 
@@ -49,7 +49,7 @@ But buried in the [document head management guide](https://tanstack.com/router/l
 
 That's the FOUC prevention primitive I'd been reimplementing by hand every time.
 
-### Why the Vite pattern breaks
+## Why the Vite pattern breaks
 
 shadcn's [Vite ThemeProvider](https://ui.shadcn.com/docs/dark-mode/vite) initializes state directly from `localStorage`:
 
@@ -63,7 +63,7 @@ On Vite there's no server render so that read is fine, but TanStack Start does S
 
 The Next.js guide sidesteps this with `next-themes`. Remix uses `remix-themes` with cookie sessions. Both are framework-specific. TanStack Start doesn't have an equivalent, and pulling `next-themes` into a non-Next.js app felt wrong.
 
-### ScriptOnce + Context
+## ScriptOnce + Context
 
 The solution is two layers, `ScriptOnce` for the DOM before React touches it and a React Context for state after hydration.
 
@@ -122,7 +122,7 @@ return (
 );
 ```
 
-### Root layout
+## Root layout
 
 Standard TanStack Start root route. `suppressHydrationWarning` on `<html>` because the inline script modifies the class before React hydrates. `ThemeProvider` wraps `<Outlet />` inside `<body>`. `<Scripts />` sits outside the provider.
 
@@ -144,19 +144,19 @@ function RootComponent() {
 }
 ```
 
-### Mode toggle
+## Mode toggle
 
 Same as every other shadcn dark mode guide. `DropdownMenu` with three items, dual Sun/Moon icons with CSS transforms that crossfade based on `.dark`, `sr-only` label. The only import that changes is `useTheme` pointing at the local provider instead of `next-themes`.
 
-### The gap in TanStack's own docs
+## The gap in TanStack's own docs
 
 TanStack actually has a [shadcn integration guide](https://tanstack.com/router/latest/docs/framework/react/how-to/integrate-shadcn-ui) with its own ThemeProvider example. But that example doesn't use `ScriptOnce` (their own FOUC primitive) and reads `localStorage` directly in `useState` (breaks SSR). Their document head management guide recommends `ScriptOnce` for exactly this use case, but the two docs don't reference each other. So you end up with a pattern that works in development but flashes in production.
 
 The cookie approach from [#7173](https://github.com/shadcn-ui/ui/pull/7173) and [ishchhabra's guide](https://dev.to/ishchhabra/how-to-add-theming-to-an-ssr-app-tanstack-start-56mn) eliminates FOUC by making the server aware of the theme, but it adds server functions, route loaders, and cookie management. For most apps that's more machinery than a theme toggle warrants. `ScriptOnce` + `localStorage` is the simpler path and matches what TanStack's own docs recommend.
 
-### What this covers that the existing PRs don't
+## What this covers that the existing PRs don't
 
-|                                   | [#7173](https://github.com/shadcn-ui/ui/pull/7173) | [#7490](https://github.com/shadcn-ui/ui/pull/7490) | [#9096](https://github.com/shadcn-ui/ui/pull/9096) | Mine   |
+| Feature                           | [#7173](https://github.com/shadcn-ui/ui/pull/7173) | [#7490](https://github.com/shadcn-ui/ui/pull/7490) | [#9096](https://github.com/shadcn-ui/ui/pull/9096) | Mine   |
 | --------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ------ |
 | `ScriptOnce`                      | no                                                 | conditional                                        | library                                            | always |
 | System mode                       | no                                                 | yes                                                | yes                                                | yes    |
@@ -167,7 +167,7 @@ The cookie approach from [#7173](https://github.com/shadcn-ui/ui/pull/7173) and 
 | No server functions or extra deps | uses server fns + cookies                          | uses server fns + cookies                          | uses `tanstack-theme-kit`                          | yes    |
 | Targets current v4 docs           | no                                                 | no                                                 | yes                                                | yes    |
 
-### Full implementation
+## Full implementation
 
 If you want to wire this up yourself, here's everything you need. Install `dropdown-menu` if you haven't:
 
@@ -360,7 +360,7 @@ function RootComponent() {
 
 Drop `<ModeToggle />` wherever you want the toggle to appear.
 
-### The PR
+## The PR
 
 After doing this manually enough times I opened [shadcn-ui/ui#10396](https://github.com/shadcn-ui/ui/pull/10396) adding TanStack Start as a fifth dark mode guide next to Next.js, Vite, Astro, and Remix. It's three files. The MDX guide carries the `ThemeProvider`, root layout, and mode toggle, and the other two are an index card with the TanStack logo and a `meta.json` update.
 
@@ -368,7 +368,7 @@ Merged on April 21, 2026. It's now the [official TanStack Start dark mode guide]
 
 In review shadcn pushed a refactor worth calling out. My draft hardcoded `'theme'` and `'system'` inside the inline script string, so custom `storageKey` or `defaultTheme` props on the provider would silently get ignored by the pre-hydration pass. He wrapped the string in `getThemeScript(storageKey, defaultTheme)` and threaded the props through `JSON.stringify`. Same commit also extracted the class-swap into an `applyTheme` helper and added a `mounted` gate so the inline script's work isn't overwritten with `defaultTheme` on first mount before `localStorage` is read. All three changes are reflected in the code above.
 
-### The starter and the live demo
+## The starter and the live demo
 
 Rather than ship the PR and wait, I turned the pattern into a working starter so anyone can grab it today.
 
@@ -381,4 +381,4 @@ Two npm packages back it:
 
 Live demo: [tanstack-cn.vercel.app](https://tanstack-cn.vercel.app/).
 
-\- Ray
+\- Ramon Claudio

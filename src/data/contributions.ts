@@ -493,18 +493,6 @@ export const merged: Contribution[] = [
 
 export const open: Contribution[] = [
   {
-    repo: "microsoft/react-native-macos",
-    number: 3078,
-    title:
-      "accept `React.ComponentRef` as a command's first argument in codegen",
-  },
-  {
-    repo: "oven-sh/bun",
-    number: 30855,
-    title:
-      "make `bun.lock` come out the same every run, and stop `bun add X@version` being ignored for peer deps",
-  },
-  {
     repo: "better-auth/better-auth",
     number: 9345,
     title:
