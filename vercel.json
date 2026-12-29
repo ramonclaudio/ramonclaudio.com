@@ -3,6 +3,12 @@
   "buildCommand": "bun run build",
   "redirects": [
     {
+      "source": "/((?!\\.well-known/).*)",
+      "has": [{ "type": "host", "value": "mta-sts.ramonclaudio.com" }],
+      "destination": "https://ramonclaudio.com/$1",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
@@ -20,10 +26,18 @@
       "headers": [
         {
           "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains; preload"
+          "value": "max-age=63072000; includeSubDomains"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+        }
       ]
     },
     {
