@@ -168,6 +168,16 @@ const nextPost =
 
 <script>
   function initPostDetails() {
+    const codeBlocks = Array.from(document.querySelectorAll("pre")).map(
+      (codeBlock) => ({
+        codeBlock,
+        hasFileNameOffset:
+          getComputedStyle(codeBlock)
+            .getPropertyValue("--file-name-offset")
+            .trim() !== "",
+      }),
+    );
+
     // Create progress indicator at the top
     const progressContainer = document.createElement("div");
     progressContainer.className =
@@ -199,14 +209,10 @@ const nextPost =
 
     // Attach copy buttons to code blocks
     const copyButtonLabel = "Copy";
-    const codeBlocks = Array.from(document.querySelectorAll("pre"));
-    for (const codeBlock of codeBlocks) {
+    for (const { codeBlock, hasFileNameOffset } of codeBlocks) {
       if (codeBlock.querySelector(".copy-code")) continue;
       const wrapper = document.createElement("div");
       wrapper.style.position = "relative";
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
       const topClass = hasFileNameOffset
         ? "top-(--file-name-offset)"
         : "-top-3";
