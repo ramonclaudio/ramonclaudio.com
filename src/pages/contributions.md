@@ -1,10 +1,10 @@
 ---
 layout: ../layouts/AboutLayout.astro
 title: "Contributions"
-description: "63 PRs merged across 12 upstream repos, plus a public patches repo with 68 drop-in fixes for Bun, npm, pnpm, and Yarn."
+description: "63 PRs merged across 12 upstream repos, plus a public patches repo with 66 drop-in fixes for Bun, npm, pnpm, and Yarn."
 ---
 
-63 PRs merged across 12 upstream repos. Plus a public [patches](https://github.com/ramonclaudio/patches) repo with 68 patches, drop-in for Bun, npm, pnpm, and Yarn, plus source-only ones for CI, docs, and native code. I find the bug, file the upstream PR, and drop the patch into the repo so my projects, and anyone else hitting the same bug, can ship without waiting for the merge to land. When the fix lands in a release, I bump the dep and delete the patch. Every merged PR listed here shipped as a patch first.
+63 PRs merged across 12 upstream repos. Plus a public [patches](https://github.com/ramonclaudio/patches) repo with 66 patches, drop-in for Bun, npm, pnpm, and Yarn, plus source-only ones for CI, docs, and native code. I find the bug, file the upstream PR, and drop the patch into the repo so my projects, and anyone else hitting the same bug, can ship without waiting for the merge to land. When the fix lands in a release, I bump the dep and delete the patch. Every merged PR listed here shipped as a patch first.
 
 ## Merged PRs
 
@@ -101,14 +101,8 @@ Drop-in for Bun, npm, pnpm, and Yarn. Source-only patches for CI, docs, and nati
 
 PRs still in review upstream. Every one has a live patch in the repo.
 
-- `@react-native/codegen` `0.81.5, 0.81.6`: Accept `React.ComponentRef<>` as the first argument of a codegen command, not just `React.ElementRef<>`. React Native core fixed this in codegen `0.84.0`, but every react-native-macos 0.81 release pins `0.81.5` or `0.81.6`, so anyone on the fork still hits the throw. [microsoft/react-native-macos#3045](https://github.com/microsoft/react-native-macos/pull/3045)
-- `expo`: Move the `getDevServer` deep import in `@expo/log-box` into a `.native.ts` file so the web overlay bundle stops executing a baked react-native deprecation warning on every load. The published overlay ships the warning today, stamped with the publisher's machine path. Same platform split `expo-router` and `@expo/devtools` already use. [expo/expo#47772](https://github.com/expo/expo/pull/47772)
-- `expo-updates` `57.0.6`: Set `:always_out_of_date` on `EXUpdates.podspec`'s `Generate updates resources` script phase so Xcode stops warning that it runs every build without declaring outputs. The phase rebundles the app's JS into `EXUpdates.bundle` by design, so it can't declare stable outputs. Same block `EXConstants`, `ExpoWidgets`, and `ExpoLogBox` already ship, CocoaPods version guard included. [expo/expo#47622](https://github.com/expo/expo/pull/47622)
-- `react-native` `0.85.3`: Set `:always_out_of_date` on `hermes-engine.podspec`'s `Replace Hermes` script phase so Xcode stops warning that it runs every build without declaring outputs. Matches the guard already on the sibling `Replace X` phases, while the phase still swaps the prebuilt Hermes binary per `$CONFIGURATION`. [react/react-native#56912](https://github.com/react/react-native/pull/56912)
-- `bun` `1.3.14`: Fix `bun add X@version` being silently ignored when `X` is a same-name `peerDependency`, leaving `bun.lock` and `node_modules` pinned to the peer's first-resolved version. The order-dependent peer early-match in `get_or_put_resolved_package` is dropped so peers flow through `find_best_version`, with dedup moved to `Tree::hoist_dependency` where placement is deterministic. [oven-sh/bun#30855](https://github.com/oven-sh/bun/pull/30855)
 - `better-auth` `1.6.11`: Stop `changePassword({ revokeOtherSessions: true })` from rotating the caller's own session, which left cached JWTs pointing at a deleted session id and broke the `revokeOtherSessions` contract. Adds `internalAdapter.deleteOtherSessions(userId, exceptToken)` and routes both `/change-password` and `/revoke-other-sessions` through it. [better-auth/better-auth#9345](https://github.com/better-auth/better-auth/pull/9345)
 - `shadcn` `4.7.0`: Strip C0 control characters (`0x00`-`0x1F`) and DEL (`0x7F`) from `prompts` text input via a wrapper every command routes through. On macOS, `Cmd+Delete` to clear the default name sends `Ctrl+U` (`\x15`), which `prompts` inserts as a literal byte and turns into names like `\x15my-app`. [shadcn-ui/ui#10364](https://github.com/shadcn-ui/ui/pull/10364)
-- `bun` `1.3.13`: Switch the `labels` input in `update-root-certs.yml` from a YAML sequence to the pipe-delimited string `peter-evans/create-pull-request` expects. The sequence form made GitHub Actions reject the workflow with `A sequence was not expected` on every push. [oven-sh/bun#27086](https://github.com/oven-sh/bun/pull/27086)
 
 ### Merged
 
@@ -120,6 +114,8 @@ Merged upstream but not in a released version yet, so the patch stays live.
 
 PR merged, patch deleted, dep bumped.
 
+- `react-native` `0.85.3` -> `0.88.0`: Set `:always_out_of_date` on `hermes-engine.podspec`'s `Replace Hermes` script phase so Xcode stops warning that it runs every build without declaring outputs. Matches the guard already on the sibling `Replace X` phases, while the phase still swaps the prebuilt Hermes binary per `$CONFIGURATION`. [#56912](https://github.com/react/react-native/pull/56912)
+- `expo-updates` `57.0.6` -> `57.0.12`: Set `:always_out_of_date` on `EXUpdates.podspec`'s `Generate updates resources` script phase so Xcode stops warning that it runs every build without declaring outputs. The phase rebundles the app's JS into `EXUpdates.bundle` by design, so it can't declare stable outputs. Same block `EXConstants`, `ExpoWidgets`, and `ExpoLogBox` already ship, CocoaPods version guard included. [#47622](https://github.com/expo/expo/pull/47622)
 - `@expo/ui` `57.0.2` -> `57.0.3`: Add an iOS `strokeBorder` modifier wrapping SwiftUI's `InsettableShape.strokeBorder(_:style:antialiased:)`, so a border can be dashed, dotted, and hug the view's shape with a full `StrokeStyle` instead of only a solid rectangle. [#47426](https://github.com/expo/expo/pull/47426)
 - `@expo/ui` `56.0.19` -> `56.0.20`: Add `accessibilityAddTraits` and `accessibilityRemoveTraits` modifiers tagging a view with semantic VoiceOver traits (`isButton`, `isHeader`, `isSelected`, and more) or stripping inherited ones, both taking an `AccessibilityTrait[]`. [#47387](https://github.com/expo/expo/pull/47387)
 - `@expo/ui` `56.0.16` -> `56.0.17`:
