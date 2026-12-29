@@ -9,6 +9,11 @@
       "permanent": true
     },
     {
+      "source": "/apps/:app(pourveyor|vexpo)/:page*",
+      "destination": "https://rmncldyo.com/apps/:app/:page*",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true

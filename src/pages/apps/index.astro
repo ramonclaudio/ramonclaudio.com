@@ -7,7 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 const apps = [
   {
     name: "Counter",
-    slug: "counter",
+    href: "/apps/counter",
     platform: "iOS",
     note: "ElevenHacks Season 1",
     tagline:
@@ -17,7 +17,7 @@ const apps = [
   },
   {
     name: "DreamSeeker",
-    slug: "dreamseeker",
+    href: "/apps/dreamseeker",
     platform: "iOS",
     note: "RevenueCat Shipyard 2026",
     tagline: "Goal-achievement app.",
@@ -26,7 +26,7 @@ const apps = [
   },
   {
     name: "Vexpo",
-    slug: "vexpo",
+    href: "https://rmncldyo.com/apps/vexpo",
     platform: "iOS",
     note: "Open-source template",
     tagline: "Open-source iOS template. Convex on Expo.",
@@ -35,7 +35,7 @@ const apps = [
   },
   {
     name: "Pourveyor",
-    slug: "pourveyor",
+    href: "https://rmncldyo.com/apps/pourveyor",
     platform: "iOS",
     note: "Built on Vexpo",
     tagline: "Curated NYC specialty coffee.",
@@ -63,7 +63,7 @@ const apps = [
             <li class="my-5">
               <div>
                 <a
-                  href={`/apps/${app.slug}`}
+                  href={app.href}
                   class="inline-block text-lg font-medium text-foreground decoration-dashed underline-offset-4 hover:underline"
                 >
                   {app.name}
