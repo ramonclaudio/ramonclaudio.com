@@ -16,7 +16,7 @@ export type Contribution = {
 };
 
 // Row count of the ramonclaudio/patches README tables (Open + Merged).
-export const patchesCount = 70;
+export const patchesCount = 68;
 
 export const merged: Contribution[] = [
   {
@@ -289,7 +289,7 @@ export const merged: Contribution[] = [
       "per-axis `scaleEffect` accepting `{ x, y }` in addition to `number`. Backwards-compatible: `scaleEffect(0.5)` still normalizes to `{ x: 0.5, y: 0.5 }` in the TS layer before hitting native",
   },
   {
-    repo: "get-convex/better-auth",
+    repo: "convex/better-auth",
     number: 323,
     title:
       "migrate to better-auth 1.6, five runtime breaks fixed in one rebase",
@@ -297,28 +297,28 @@ export const merged: Contribution[] = [
       'migrated `@convex-dev/better-auth` to `better-auth` 1.6.9+, fixing five runtime breaks across the 1.6.x line in one rebase. `Where.mode` folding (1.6.0): `CleanedWhere = Required<Where>` forced the new field onto every adapter call, so `adapterWhereValidator` and per-table validators threw `ArgumentValidationError` on bump. Fix accepts `mode` in validators, case-folds `eq`/`ne`/`in`/`not_in`/`contains`/`starts_with`/`ends_with` in `filterByWhere`, and excludes insensitive clauses from `findIndex` and `paginate` fast-paths since Convex indexes are byte-compared. `shouldReturnResponse` flip (1.6.0, commit `8304f65`): `to-auth-endpoints.ts` defaults to a `Response` when context carries a `Request`, so internal endpoint calls from cross-domain hooks returned a `Response` instead of a parsed object, JWT cookies got the literal string `"undefined"`, and `setSessionCookie` crashed. Fix passes `asResponse: false` at all 7 internal call sites with regression tests that pre-set the flags to `true` so dropping the override fails the assertion. `twoFactor.verified` (1.6.2, #8711): new schema column the Convex validator rejected. `parseSetCookieHeader`: deleted the 34-line local copy in `cross-domain/client.ts` that split on `", "` and shattered `Expires=Wed, 21 Oct 2015 07:28:00 GMT` into four garbage cookies, re-exported from `better-auth/cookies`. `./instrumentation` (1.6.6, #9111): peer floor raised to 1.6.9, past 1.6.7 where #9281 routes the dynamic `import("@opentelemetry/api")` to a noop on `browser` and `edge` conditions, fixing Convex V8 isolate\'s synchronous bare-specifier rejection. Shipped in `@convex-dev/better-auth@0.12.0`',
   },
   {
-    repo: "get-convex/better-auth",
+    repo: "convex/better-auth",
     number: 218,
     title: "four bugs leaving stale auth state after a session expires",
     detail:
       'four bugs causing stale auth state and incorrect `isAuthenticated` values. (1) `getCookie()` parsed cookies from JSON, which turned `expires` into a string. Comparing `string < new Date()` coerced the Date to a number and the string to `NaN`, and `NaN < anything` is always `false`, so expired cookies were never filtered out. (2) Cookies persisted after `/get-session` returned `null`, so combined with bug 1, stale credentials shipped indefinitely. (3) Sign-out stored `"{}"` in `localCacheName` and `JSON.parse("{}")` returns truthy `{}`, breaking `if (sessionData)` checks. Fix stores `"null"` so `JSON.parse("null")` returns `null`. (4) `isAuthenticated` was `session !== null`, which returned `true` for `{}` (from bug 3) and `undefined` during loading edges. Fix uses `Boolean(session?.session)`',
   },
   {
-    repo: "get-convex/better-auth",
+    repo: "convex/better-auth",
     number: 267,
     title: "dedup concurrent fetchAccessToken calls with a ref",
     detail:
       "concurrent `fetchAccessToken` dedup with `useRef`. On page load, `sessionId` transitions from `undefined` to a value, which creates a new `fetchAccessToken` reference and triggers `ConvexProviderWithAuth` to call `setAuth()` again while the first request is still in-flight. React 18 StrictMode doubles this in dev. Each `/convex/token` call hits the DB for session middleware and runs JWT signing, so N concurrent calls meant N redundant round-trips with only one result used. Fix stores the in-flight promise in a `useRef` so concurrent callers share it, with `forceRefreshToken: true` bypassing the guard and `.finally()` clearing the ref after resolution. Closes #219, likely reduces the action count reported in #186",
   },
   {
-    repo: "get-convex/better-auth",
+    repo: "convex/better-auth",
     number: 245,
     title: "widen the better-auth peer dep to cover the whole 1.4.x line",
     detail:
       "widened the `better-auth` peer dep from exact `1.4.9` to `>=1.4.9 <1.5.0` after verifying every import path is stable across 1.4.9 through 1.4.18. Explicitly excludes 1.5.0, which moved `createAuthEndpoint` and `createAuthMiddleware` from `better-auth/plugins` to `better-auth/api`, removed the `better-auth/adapters/test` export path, and deleted `runAdapterTest` entirely",
   },
   {
-    repo: "get-convex/better-auth",
+    repo: "convex/better-auth",
     number: 278,
     title: "drop the dead react-dom peer dep",
     detail:
@@ -384,7 +384,7 @@ export const merged: Contribution[] = [
       "incorrect `operationId` in the password reset callback endpoint, plus `forget` to `forgot` cleanup across demo apps and tests",
   },
   {
-    repo: "facebook/hermes",
+    repo: "meta/hermes",
     number: 2046,
     title:
       "cherry-pick the class-in-`finally` fix so a `class` in a `finally` block stops miscompiling",
@@ -392,7 +392,7 @@ export const merged: Contribution[] = [
       "cherry-picked onto the stable Hermes branch RN 0.85 ships. Same Hermes V1 variable-caching root cause as #2045",
   },
   {
-    repo: "facebook/hermes",
+    repo: "meta/hermes",
     number: 2045,
     title:
       "cherry-pick the accessor fix so `super.x` in a getter or setter stops crashing `hermesc`",
@@ -400,7 +400,7 @@ export const merged: Contribution[] = [
       "cherry-picked the object-literal accessor home-object fix onto the stable Hermes branch RN 0.85 ships. This is the source fix that replaced the `babel-preset` workaround",
   },
   {
-    repo: "facebook/hermes",
+    repo: "meta/hermes",
     number: 2047,
     title: "fix the armv7 CI job for forks not named hermes",
     detail:
