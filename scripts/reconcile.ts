@@ -352,15 +352,6 @@ for (const p of liveOpen
   );
 }
 
-// The resume's open sentence enumerates specific open PRs ("2 source fixes to
-// facebook/hermes"), which no count check covers. Any change to the open set
-// means that prose needs a re-read.
-const openSet = (l: Contribution[]) => l.map(key).sort().join(" ");
-if (openSet(desiredOpen) !== openSet(dataOpen))
-  manual.push(
-    "the open-PR set changed, so re-read the open sentence in src/pages/resume.md and resume/resume.typ",
-  );
-
 // patchesCount mirrors the ledger row count (Open + Merged tables), parsed
 // with the patches repo's own parsers so both tools agree on what a row is.
 // The sibling checkout is a hard requirement (the parsers import from it), so
@@ -593,8 +584,6 @@ const CHECKS: Check[] = [
     { file, re: /(\d+) PRs merged upstream across/g, key: "merged" },
     { file, re: /merged upstream across (\d+) repos/g, key: "mergedRepos" },
     { file, re: /(\d+) patches for Bun/g, key: "patches" },
-    { file, re: /(\d+) more open across/g, key: "open" },
-    { file, re: /more open across (\d+) repos/g, key: "openRepos" },
   ]),
   // per-repo counts in the resume's repo enumeration, where md links carry a
   // (url) and typ links put the label after #link("url")
@@ -657,10 +646,7 @@ for (const c of CHECKS) {
     // the resume's repo-count sentences carry an editorial name list, so a
     // changed repo count means a repo joined or left the enumeration there.
     // contributions.md states the bare count with no list, nothing to edit.
-    if (
-      (c.key === "mergedRepos" || c.key === "openRepos") &&
-      c.file !== "src/pages/contributions.md"
-    )
+    if (c.key === "mergedRepos" && c.file !== "src/pages/contributions.md")
       manual.push(
         `${c.file}: ${c.key} changed to ${want}, work the repo in or out of the name list in the same sentence`,
       );
