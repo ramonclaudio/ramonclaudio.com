@@ -1,3 +1,4 @@
+import type { AstroIntegration } from "astro";
 import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -12,7 +13,7 @@ import rehypeExternalLinks from "rehype-external-links";
 import { unified } from "@astrojs/markdown-remark";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 // Map each post URL to its real last-modified date (modDatetime ?? pubDatetime)
 // so the sitemap carries an honest freshness signal instead of the build time.
@@ -34,10 +35,31 @@ const postDates = (() => {
   return map;
 })();
 
+const lowPriorityScripts: AstroIntegration = {
+  name: "low-priority-scripts",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+        if (!file.endsWith(".html")) continue;
+        const url = new URL(file, dir);
+        const html = readFileSync(url, "utf8");
+        writeFileSync(
+          url,
+          html.replaceAll(
+            '<script type="module" src=',
+            '<script type="module" fetchpriority="low" src=',
+          ),
+        );
+      }
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
   compressHTML: true,
+  build: { inlineStylesheets: "always" },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [
     sitemap({
@@ -55,6 +77,7 @@ export default defineConfig({
         return item;
       },
     }),
+    lowPriorityScripts,
   ],
   fonts: [
     {
