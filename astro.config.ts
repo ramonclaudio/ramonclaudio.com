@@ -92,6 +92,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: { assetsInlineLimit: 0 },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
     },
@@ -111,6 +112,5 @@ export default defineConfig({
   },
   experimental: {
     contentIntellisense: true,
-    clientPrerender: true,
   },
 });
