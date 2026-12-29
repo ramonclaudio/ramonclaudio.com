@@ -104,18 +104,13 @@ PRs still in review upstream. Every one has a live patch in the repo.
 - `better-auth` `1.6.11`: Stop `changePassword({ revokeOtherSessions: true })` from rotating the caller's own session, which left cached JWTs pointing at a deleted session id and broke the `revokeOtherSessions` contract. Adds `internalAdapter.deleteOtherSessions(userId, exceptToken)` and routes both `/change-password` and `/revoke-other-sessions` through it. [better-auth/better-auth#9345](https://github.com/better-auth/better-auth/pull/9345)
 - `shadcn` `4.7.0`: Strip C0 control characters (`0x00`-`0x1F`) and DEL (`0x7F`) from `prompts` text input via a wrapper every command routes through. On macOS, `Cmd+Delete` to clear the default name sends `Ctrl+U` (`\x15`), which `prompts` inserts as a literal byte and turns into names like `\x15my-app`. [shadcn-ui/ui#10364](https://github.com/shadcn-ui/ui/pull/10364)
 
-### Merged
+### Merged and released
 
-Merged upstream but not in a released version yet, so the patch stays live.
-
-- `expo-router` `57.0.3`: Add `testID` and `accessibilityLabel` props to `NativeTabs.Trigger`. `testID` maps to the tab bar item's `accessibilityIdentifier` on iOS and its view tag on Android so XCUITest and Maestro can target tabs, and `accessibilityLabel` sets the item's screen-reader label. [expo/expo#47472](https://github.com/expo/expo/pull/47472)
-
-### Dropped
-
-PR merged, patch deleted, dep bumped.
+The fix shipped, so update the package and you don't need the patch anymore.
 
 - `react-native` `0.85.3` -> `0.88.0`: Set `:always_out_of_date` on `hermes-engine.podspec`'s `Replace Hermes` script phase so Xcode stops warning that it runs every build without declaring outputs. Matches the guard already on the sibling `Replace X` phases, while the phase still swaps the prebuilt Hermes binary per `$CONFIGURATION`. [#56912](https://github.com/react/react-native/pull/56912)
 - `expo-updates` `57.0.6` -> `57.0.12`: Set `:always_out_of_date` on `EXUpdates.podspec`'s `Generate updates resources` script phase so Xcode stops warning that it runs every build without declaring outputs. The phase rebundles the app's JS into `EXUpdates.bundle` by design, so it can't declare stable outputs. Same block `EXConstants`, `ExpoWidgets`, and `ExpoLogBox` already ship, CocoaPods version guard included. [#47622](https://github.com/expo/expo/pull/47622)
+- `expo-router` `57.0.3` -> `57.0.5`: Add `testID` and `accessibilityLabel` props to `NativeTabs.Trigger`. `testID` maps to the tab bar item's `accessibilityIdentifier` on iOS and its view tag on Android so XCUITest and Maestro can target tabs, and `accessibilityLabel` sets the item's screen-reader label. [#47472](https://github.com/expo/expo/pull/47472)
 - `@expo/ui` `57.0.2` -> `57.0.3`: Add an iOS `strokeBorder` modifier wrapping SwiftUI's `InsettableShape.strokeBorder(_:style:antialiased:)`, so a border can be dashed, dotted, and hug the view's shape with a full `StrokeStyle` instead of only a solid rectangle. [#47426](https://github.com/expo/expo/pull/47426)
 - `@expo/ui` `56.0.19` -> `56.0.20`: Add `accessibilityAddTraits` and `accessibilityRemoveTraits` modifiers tagging a view with semantic VoiceOver traits (`isButton`, `isHeader`, `isSelected`, and more) or stripping inherited ones, both taking an `AccessibilityTrait[]`. [#47387](https://github.com/expo/expo/pull/47387)
 - `@expo/ui` `56.0.16` -> `56.0.17`:
