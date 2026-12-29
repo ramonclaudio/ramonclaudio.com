@@ -6,7 +6,10 @@ import { SITE } from "@/config";
 
 {
   SITE.showBackButton && (
-    <div class="mx-auto flex w-full max-w-app items-center justify-start px-2">
+    <nav
+      class="mx-auto flex w-full max-w-app items-center justify-start px-2"
+      aria-label="Back"
+    >
       <LinkButton
         id="back-button"
         href="/"
@@ -15,7 +18,7 @@ import { SITE } from "@/config";
         <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
         <span>Go back</span>
       </LinkButton>
-    </div>
+    </nav>
   )
 }
 
@@ -32,5 +35,5 @@ import { SITE } from "@/config";
     }
   }
 
-  document.addEventListener("astro:page-load", updateGoBackUrl);
+  updateGoBackUrl();
 </script>
